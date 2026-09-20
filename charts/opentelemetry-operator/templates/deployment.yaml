@@ -53,6 +53,12 @@ spec:
         - args:
             - --metrics-addr=0.0.0.0:{{ .Values.manager.ports.metricsPort }}
             - --metrics-secure={{ .Values.manager.metrics.secure }}
+            {{- with .Values.manager.metrics.tls.certFile }}
+            - --metrics-tls-cert-file={{ . }}
+            {{- end }}
+            {{- with .Values.manager.metrics.tls.keyFile }}
+            - --metrics-tls-key-file={{ . }}
+            {{- end }}
             {{- if .Values.manager.leaderElection.enabled }}
             - --enable-leader-election
             {{- end }}

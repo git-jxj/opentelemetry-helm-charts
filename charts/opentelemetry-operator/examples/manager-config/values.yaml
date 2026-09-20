@@ -5,6 +5,10 @@ manager:
   collectorImage:
     repository: "otel/opentelemetry-collector-k8s"
   ignoreMissingCollectorCRDs: true
+  metrics:
+    tls:
+      certFile: /etc/opentelemetry-operator/metrics/tls.crt
+      keyFile: /etc/opentelemetry-operator/metrics/tls.key
   config:
     enable-instrumentation-crds: false
     enable-multi-instrumentation: false
